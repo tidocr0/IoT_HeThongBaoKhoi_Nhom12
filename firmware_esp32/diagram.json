@@ -36,5 +36,9 @@
     [ "led_yellow:C", "esp:GND.1", "black", [] ],
     [ "led_red:A", "esp:27", "red", [] ],
     [ "led_red:C", "esp:GND.1", "black", [] ]
-  ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "collapse": false
+  }
 }

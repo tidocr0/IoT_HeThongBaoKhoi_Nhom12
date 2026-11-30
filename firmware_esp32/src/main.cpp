@@ -283,10 +283,11 @@ void setup() {
     smokeSamples[i] = 0;
   }
 
-  // Kết nối Wi-Fi Wokwi
+  // Kết nối Wi-Fi Wokwi (Kênh 6 chuẩn Wokwi-GUEST giúp bắt sóng tức thì)
   Serial.print("Dang ket noi WiFi: ");
   Serial.println(ssid);
-  WiFi.begin(ssid, password);
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password, 6);
 
   int wifiRetry = 0;
   while (WiFi.status() != WL_CONNECTED && wifiRetry < 25) {
@@ -296,13 +297,14 @@ void setup() {
   }
 
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nWiFi da ket noi thanh cong!");
+    Serial.println("\r\nWiFi da ket noi thanh cong!");
     Serial.print("IP ESP32: ");
     Serial.println(WiFi.localIP());
   } else {
-    Serial.println("\nWiFi chua ket noi kip, se thu lai trong loop().");
+    Serial.println("\r\nWiFi chua ket noi kip, se thu lai trong loop().");
   }
 
+  // LAB/DEMO only (Khi triển khai thương mại thực tế dùng espClient.setCACert(hivemq_root_ca))
   espClient.setInsecure();
   client.setServer(mqtt_server, mqtt_port);
   client.setCallback(callback);
@@ -332,11 +334,11 @@ void loop() {
   if (currentTime - lastSensorTime >= 1000) {
     lastSensorTime = currentTime;
 
-    // 1. Đọc nhiệt độ & độ ẩm DHT22 (chống lỗi đọc NaN)
+    // 1. Đọc nhiệt độ & độ ẩm DHT22 (chống lỗi đọc NaN: giữ nguyên giá trị hợp lệ liền trước)
     float h = dht.readHumidity();
     float t = dht.readTemperature();
-    globalHum  = isnan(h) ? 0.0 : h;
-    globalTemp = isnan(t) ? 0.0 : t;
+    if (!isnan(h)) globalHum  = h;
+    if (!isnan(t)) globalTemp = t;
 
     // 2. Đọc & lọc trung bình khói MQ-2 (Hàm TĂNG GIA HUY)
     globalSmokePPM = docVaLocKhoi();

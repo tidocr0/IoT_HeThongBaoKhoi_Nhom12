@@ -44,11 +44,18 @@
 5. **Bản vẽ thiết kế Bố trí Thiết bị Thực tế trong Phòng Bếp (Physical Deployment Layout):**  
    ![Bản vẽ Layout Thực tế](Ban_ve_Bo_tri_Layout_Thuc_te.jpg)
 
-6. **Mã nguồn Firmware ESP32 được cấu trúc Module hóa sạch sẽ:**  
-   Toàn bộ mã nguồn C++ do SV1 phụ trách tại thư mục [firmware_esp32/src/main.cpp](../firmware_esp32/src/main.cpp) được chia thành các hàm chức năng tường minh:
-   * `docVaLocKhoi()`: Đọc cảm biến MQ-2 & lọc trung bình trượt 10 mẫu (`SMOKE_SAMPLES = 10`).
-   * `capNhatDenLED(state)`: Cập nhật 3 đèn LED Xanh - Vàng - Đỏ (nhấp nháy khẩn cấp khi `DANGER`) theo trạng thái FSM.
-   * `dieuKhienThietBi(state)`: Tự động đóng ngắt Relay Quạt và điều khiển tần số Còi Buzzer, tôn trọng cờ `manualFanOverride` & `manualBuzzerOverride`.
+6. **Mã nguồn Firmware ESP32 & Thiết kế Phần cứng chi tiết (Pinout, Đặc tính điện & Code Map):**  
+   Toàn bộ mã nguồn C++ do SV1 phụ trách tại thư mục [firmware_esp32/src/main.cpp](../firmware_esp32/src/main.cpp) và sơ đồ nối dây [firmware_esp32/diagram.json](../firmware_esp32/diagram.json) đã được chuẩn hóa theo đúng cấu trúc kỹ thuật:
+   * **Sơ đồ chân (Pinout) từng linh kiện:**
+     * **Cảm biến khói MQ-2 (4 chân):** `VCC` (nguồn 5V thực tế / 3V3 cầu phân áp Wokwi), `GND` (Mass chung), `DO` (ngõ ra số so sánh LM393 - không dùng), `AO/SIG` (ngõ ra điện áp tuyến tính nối **`GPIO34 / ADC1_CH6`** tránh xung đột khi bật Wi-Fi).
+     * **Cảm biến nhiệt ẩm DHT22 (4 chân):** Chân 1 `VCC` (`3V3`), Chân 2 `SDA` (1-Wire nối **`GPIO15`**), Chân 3 `NC` (trống), Chân 4 `GND`.
+     * **Module Relay Quạt hút (6 chân):** Phía điều khiển logic gồm `VCC` (`5V`), `GND`, `IN` (**`GPIO18`**); phía tiếp điểm tải gồm `COM` (`5V`), `NO` (Thường mở nối chân dương `A` của Quạt hút), `NC` (trống).
+     * **Còi Buzzer (2 chân) & 3 LED chỉ thị:** Buzzer nối **`GPIO19`** (PWM 1000Hz) và `GND`; 3 đèn LED Xanh/Vàng/Đỏ nối **`GPIO25, 26, 27`** (Anode `A` qua điện trở $R=220\,\Omega$, dòng $I \approx (3.3-2.1)/220 \approx 5.5\text{ mA} < 20\text{ mA}$ an toàn cho GPIO) và `GND` (Cathode `C`).
+   * **Bản đồ hàm Firmware (Code Map):**
+     * `docVaLocKhoi()`: Đọc cảm biến MQ-2 & lọc trung bình trượt 10 mẫu (`SMOKE_SAMPLES = 10`).
+     * `capNhatDenLED(state)`: Cập nhật 3 đèn LED Xanh - Vàng - Đỏ (nhấp nháy khẩn cấp khi `DANGER`) theo trạng thái FSM.
+     * `dieuKhienThietBi(state)`: Tự động đóng ngắt Relay Quạt và điều khiển tần số Còi Buzzer, tôn trọng cờ `manualFanOverride` & `manualBuzzerOverride`.
+     * `callback()` & `publishAlert()`: Xử lý lệnh Downlink tức thời từ `nhom12/baokhoi/cmd` và bắn gói tin báo cháy `<1s` lên `nhom12/baokhoi/alert`.
 
 ---
 
