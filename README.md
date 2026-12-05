@@ -19,7 +19,6 @@
 
 * **Kho lưu trữ GitHub nhóm:** [https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12](https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12)
 * **Video Demo chạy thực tế (3 phút 18 giây, HD 720p, công khai):** [Xem Video Demo trên Google Drive](https://drive.google.com/file/d/1lBZcJzWvf7oWbjNO-RY71LBiMNqifeGQ/view?usp=sharing)
-* **Báo cáo Word chốt cuối & Slide 14 trang:** [docs/Nhom12_DeTai04.docx](docs/Nhom12_DeTai04.docx) · [docs/BaoCao_KetMon_IoT_Nhom12_14Slide.pptx](docs/BaoCao_KetMon_IoT_Nhom12_14Slide.pptx)
 * **Mô phỏng Wokwi (Hỗ trợ chạy trực tiếp trong VS Code & Web):** [https://wokwi.com/projects/480660154780749825](https://wokwi.com/projects/480660154780749825)
 
 ---
@@ -293,9 +292,7 @@ IoT_HeThongBaoKhoi_Nhom12/
 │   ├── README.md
 │   ├── nodered_settings.js
 │   └── flows_dashboard_telegram.json
-└── docs/                                      # Hồ sơ báo cáo kỹ thuật, Báo cáo Word, Slide 14 trang & Minh chứng E2E
-    ├── Nhom12_DeTai04.docx                    # Báo cáo đồ án Word chốt cuối (đầy đủ 5 chương, phân công, tiến độ, mục lục tự động)
-    ├── BaoCao_KetMon_IoT_Nhom12_14Slide.pptx  # Bộ Slide thuyết trình chốt cuối 14 trang
+└── docs/                                      # Hồ sơ báo cáo kỹ thuật, Sơ đồ & Minh chứng Kiểm thử E2E
     ├── BAO_CAO_KY_THUAT_TONG_KET_NHOM12.md    # Báo cáo kỹ thuật tổng kết toàn bộ đồ án (Checklist #9)
     ├── BAO_CAO_KIEM_THU_E2E_TUAN_7_8.md       # Báo cáo kiểm thử tích hợp E2E & xử lý lỗi (Milestone M4)
     ├── BAO_CAO_NGHIEM_THU_CA_NHAN_SV1_HUY.md  # Hồ sơ nghiệm thu cá nhân SV1 Tăng Gia Huy (2001230313)
