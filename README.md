@@ -9,15 +9,17 @@
 
 ---
 
-## 👥 THÀNH VIÊN NHÓM 12 & PHÂN CÔNG VAI TRÒ
+## 👥 THÀNH VIÊN NHÓM 12 & PHÂN CÔNG ĐÓNG GÓP THỰC TẾ
 
-| STT | Họ và Tên | MSSV | Vai trò chính | Nhiệm vụ đảm trách xuyên suốt 10 tuần |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | **Lục Xuân Thịnh** | **2001230931** | **Trưởng nhóm (Lead) • SV3** | Thiết kế kiến trúc 4 tầng, Tầng 4 (Dashboard chuẩn ISA-101 HMI, phân quyền RBAC, Telegram Bot `@BaoKhoiCanhBao_bot`), tích hợp E2E & tổng hợp hồ sơ kỹ thuật |
-| 2 | **Châu Phát Lộc** | **2001230469** | **Kỹ sư Tầng 2 & 3 • SV2** | Cấu hình HiveMQ Cloud SSL/TLS 8883, quy hoạch Topic & JSON Payload, Node-RED Middleware (Edge-Trigger, Anti-Junk Filter, Watchdog Timeout > 20s) & CSV Audit Log |
-| 3 | **Tăng Gia Huy** | **2001230313** | **Kỹ sư Tầng 1 • SV1** | Thiết kế mạch Wokwi trên VS Code (PlatformIO), lập trình Firmware ESP32, cảm biến MQ-2 (lọc trung bình trượt $N=10$), DHT22 (chống lỗi `NaN`), FSM 3 LED, Relay Quạt, Còi Buzzer & bản vẽ Layout thực tế |
+| STT | Họ và Tên | MSSV | Vai trò thực tế | Công việc chính đã thực hiện | Tỷ lệ đóng góp |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| 1 | **Lục Xuân Thịnh** | **2001230931** | **Nhóm trưởng • Phụ trách chính Tầng 2, 3, 4 & Tích hợp** | Khởi tạo dự án và kiến trúc 4 tầng; xây dựng toàn bộ Tầng 4 (Web Dashboard, phân quyền Operator/Viewer, Bot Telegram `@BaoKhoiCanhBao_bot` chống lặp 60s, tách tệp bảo mật Token); xây dựng và hoàn thiện chính luồng Node-RED Tầng 3, cấu hình HiveMQ SSL 8883 đa máy, các script khởi chạy (`CHAY_DASHBOARD.bat`, `MO_MOHINH_WOKWI.bat`, `CHAY_GIA_LAP_ESP32.bat`); hợp nhất kiểm thử E2E, báo cáo Word, bộ slide 14 trang & thuyết trình Slide 01-07 | **~50%** *(25/33 commits)* |
+| 2 | **Tăng Gia Huy** | **2001230313** | **Phụ trách chính Tầng 1 • Mạch Wokwi, ESP32 & Demo** | Thiết kế mạch Wokwi trong VS Code (`diagram.json`), lập trình và mô-đun hóa Firmware `main.cpp` (lọc trung bình trượt $N=10$, DHT22 chống lỗi `NaN`, nháy LED đỏ, nhận lệnh Downlink, căn chỉnh Serial Monitor), `GUI_LENH_BAT_QUAT.bat`, bản vẽ bố trí phòng bếp 3D, kiểm thử Tầng 1 & trực tiếp chạy Demo | **~35%** *(5/33 commits)* |
+| 3 | **Châu Phát Lộc** | **2001230469** | **Hỗ trợ kiểm thử Tầng 2-3, minh chứng & Thuyết trình** | Tham gia kiểm thử thực tế luồng Tầng 2-3 (lọc dữ liệu rác, cảnh báo mất kết nối > 20s), chụp 3 ảnh minh chứng giao diện (Online, Offline, luồng Node-RED), cập nhật nhật ký CSV, hoàn thiện báo cáo nghiệm thu cá nhân Tầng 2-3 & thuyết trình Slide 08-14 | **~15%** *(3/3 commits)* |
 
 * **Kho lưu trữ GitHub nhóm:** [https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12](https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12)
+* **Video Demo chạy thực tế (3 phút 18 giây, HD 720p, công khai):** [Xem Video Demo trên Google Drive](https://drive.google.com/file/d/1lBZcJzWvf7oWbjNO-RY71LBiMNqifeGQ/view?usp=sharing)
+* **Báo cáo Word chốt cuối & Slide 14 trang:** [docs/Nhom12_DeTai04.docx](docs/Nhom12_DeTai04.docx) · [docs/BaoCao_KetMon_IoT_Nhom12_14Slide.pptx](docs/BaoCao_KetMon_IoT_Nhom12_14Slide.pptx)
 * **Mô phỏng Wokwi (Hỗ trợ chạy trực tiếp trong VS Code & Web):** [https://wokwi.com/projects/480660154780749825](https://wokwi.com/projects/480660154780749825)
 
 ---
@@ -198,6 +200,16 @@ Luồng thực thi trong loop():
                               └─▶ Chu kỳ 5000ms ──▶ Đóng gói JSON Telemetry ──▶ Publish lên nhom12/baokhoi/telemetry
 ```
 
+### 3.1. Giải thích chi tiết logic bộ lọc trung bình trượt 10 mẫu (`docVaLocKhoi()`)
+Trong `firmware_esp32/src/main.cpp`, nhóm dùng bộ lọc trung bình trượt kích thước $N = 10$ (`smokeSamples[10]`, khởi tạo bằng `0` trong `setup()`) cập nhật mỗi `1 giây` bằng cơ chế cộng dồn `smokeTotal` (độ phức tạp $O(1)$, không phải duyệt cộng lại cả mảng mỗi chu kỳ):
+1. Đọc giá trị thô 12-bit: `rawADC = analogRead(34)` (`0..4095`).
+2. Trừ mẫu cũ nhất rồi ghi đè mẫu mới: `smokeTotal = smokeTotal - smokeSamples[sampleIndex]; smokeSamples[sampleIndex] = rawADC; smokeTotal += rawADC;`.
+3. Xoay chỉ số vòng: `sampleIndex = (sampleIndex + 1) % 10`.
+4. Tính trung bình và quy đổi tuyến tính sang thang `0..1000 PPM`: `avgADC = smokeTotal / 10; ppm = map(avgADC, 0, 4095, 0, 1000);` (giới hạn trên `1000`).
+
+* **Chống nhiễu 1 giây:** Nếu môi trường sạch (`0 PPM`) bị nhiễu nhảy vọt lên `4095` (`1000 PPM`) đúng 1 giây rồi về `0`, trung bình chỉ đạt `4095 / 10 ≈ 409` (`~100 PPM < 300 PPM`) nên hệ thống không báo giả.
+* **Phản hồi khi khói thật duy trì liên tục:** Nếu khói tăng lên `1000 PPM` giữ liên tục từ giây thứ 1, trung bình tăng thêm `100 PPM/giây`: sau **3 giây** đạt `300 PPM` (tự bật quạt tản khói sớm), sau **7 giây** vượt `600 PPM` (bật còi và bắn cảnh báo khẩn). Giai đoạn 10 giây đầu khi mới cấp nguồn là thời gian nạp đầy cửa sổ 10 mẫu; nếu triển khai thực tế cần phản hồi nhanh hơn có thể giảm $N$ xuống `3–5` hoặc rút chu kỳ đọc xuống `200–500 ms`.
+
 ---
 
 ## 📡 4. QUY CHUẨN MẠNG & MQTT TOPICS (TẦNG 2 & 3)
@@ -281,7 +293,9 @@ IoT_HeThongBaoKhoi_Nhom12/
 │   ├── README.md
 │   ├── nodered_settings.js
 │   └── flows_dashboard_telegram.json
-└── docs/                                      # Hồ sơ báo cáo kỹ thuật, Sơ đồ & Minh chứng Kiểm thử E2E
+└── docs/                                      # Hồ sơ báo cáo kỹ thuật, Báo cáo Word, Slide 14 trang & Minh chứng E2E
+    ├── Nhom12_DeTai04.docx                    # Báo cáo đồ án Word chốt cuối (đầy đủ 5 chương, phân công, tiến độ, mục lục tự động)
+    ├── BaoCao_KetMon_IoT_Nhom12_14Slide.pptx  # Bộ Slide thuyết trình chốt cuối 14 trang
     ├── BAO_CAO_KY_THUAT_TONG_KET_NHOM12.md    # Báo cáo kỹ thuật tổng kết toàn bộ đồ án (Checklist #9)
     ├── BAO_CAO_KIEM_THU_E2E_TUAN_7_8.md       # Báo cáo kiểm thử tích hợp E2E & xử lý lỗi (Milestone M4)
     ├── BAO_CAO_NGHIEM_THU_CA_NHAN_SV1_HUY.md  # Hồ sơ nghiệm thu cá nhân SV1 Tăng Gia Huy (2001230313)
