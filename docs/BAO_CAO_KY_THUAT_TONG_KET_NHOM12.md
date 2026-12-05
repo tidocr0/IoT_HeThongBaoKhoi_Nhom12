@@ -10,12 +10,13 @@
 **Nhóm thực hiện:** Nhóm 12  
 **Kho lưu trữ mã nguồn:** [https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12](https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12)  
 **Mô phỏng Wokwi:** [https://wokwi.com/projects/480660154780749825](https://wokwi.com/projects/480660154780749825)  
+**Video Demo chạy thực tế (03:18, HD 720p):** [https://drive.google.com/file/d/1lBZcJzWvf7oWbjNO-RY71LBiMNqifeGQ/view?usp=sharing](https://drive.google.com/file/d/1lBZcJzWvf7oWbjNO-RY71LBiMNqifeGQ/view?usp=sharing)  
 
-| STT | Họ và tên sinh viên | Mã số sinh viên | Vai trò trong nhóm | Khối lượng tích lũy |
+| STT | Họ và tên sinh viên | Mã số sinh viên | Vai trò thực tế trong nhóm | Khối lượng tích lũy |
 | :---: | :--- | :---: | :--- | :---: |
-| 1 | Lục Xuân Thịnh | `2001230931` | Trưởng nhóm, phụ trách Tầng 4 (Application, RBAC, Telegram) và tích hợp E2E | 60 giờ (10 tuần) |
-| 2 | Châu Phát Lộc | `2001230469` | Phụ trách Tầng 2 (Network MQTT TLS 8883) và Tầng 3 (Middleware Node-RED, CSV Log) | 60 giờ (10 tuần) |
-| 3 | Tăng Gia Huy | `2001230313` | Phụ trách Tầng 1 (Sensing và Embedded ESP32, mạch mô phỏng Wokwi, Layout vật lý) | 60 giờ (10 tuần) |
+| 1 | Lục Xuân Thịnh | `2001230931` | Nhóm trưởng, phụ trách chính Tầng 2 (HiveMQ TLS 8883), Tầng 3 (Node-RED), Tầng 4 (Dashboard, RBAC, Telegram) và tích hợp E2E | 60 giờ (10 tuần) |
+| 2 | Tăng Gia Huy | `2001230313` | Phụ trách chính Tầng 1 (mạch mô phỏng Wokwi, Firmware ESP32, Layout phòng bếp 3D) và trực tiếp chạy Demo | 60 giờ (10 tuần) |
+| 3 | Châu Phát Lộc | `2001230469` | Hỗ trợ kiểm thử Tầng 2-3 (lọc gói tin rác, mất kết nối > 20s), chụp minh chứng, cập nhật nhật ký CSV và thuyết trình | 60 giờ (10 tuần) |
 
 ---
 
