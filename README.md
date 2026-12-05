@@ -9,15 +9,16 @@
 
 ---
 
-## 👥 THÀNH VIÊN NHÓM 12 & PHÂN CÔNG VAI TRÒ
+## 👥 THÀNH VIÊN NHÓM 12 & PHÂN CÔNG ĐÓNG GÓP THỰC TẾ
 
-| STT | Họ và Tên | MSSV | Vai trò chính | Nhiệm vụ đảm trách xuyên suốt 10 tuần |
+| STT | Họ và Tên | MSSV | Vai trò thực tế | Công việc chính đã thực hiện |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | **Lục Xuân Thịnh** | **2001230931** | **Trưởng nhóm (Lead) • SV3** | Thiết kế kiến trúc 4 tầng, Tầng 4 (Dashboard chuẩn ISA-101 HMI, phân quyền RBAC, Telegram Bot `@BaoKhoiCanhBao_bot`), tích hợp E2E & tổng hợp hồ sơ kỹ thuật |
-| 2 | **Châu Phát Lộc** | **2001230469** | **Kỹ sư Tầng 2 & 3 • SV2** | Cấu hình HiveMQ Cloud SSL/TLS 8883, quy hoạch Topic & JSON Payload, Node-RED Middleware (Edge-Trigger, Anti-Junk Filter, Watchdog Timeout > 20s) & CSV Audit Log |
-| 3 | **Tăng Gia Huy** | **2001230313** | **Kỹ sư Tầng 1 • SV1** | Thiết kế mạch Wokwi trên VS Code (PlatformIO), lập trình Firmware ESP32, cảm biến MQ-2 (lọc trung bình trượt $N=10$), DHT22 (chống lỗi `NaN`), FSM 3 LED, Relay Quạt, Còi Buzzer & bản vẽ Layout thực tế |
+| 1 | **Lục Xuân Thịnh** | **2001230931** | **Nhóm trưởng • Phụ trách chính Tầng 2, 3, 4 & Tích hợp** | Khởi tạo dự án và kiến trúc 4 tầng; xây dựng toàn bộ Tầng 4 (Web Dashboard, phân quyền Operator/Viewer, Bot Telegram `@BaoKhoiCanhBao_bot` chống lặp 60s, tách tệp bảo mật Token); xây dựng và hoàn thiện chính luồng Node-RED Tầng 3, cấu hình HiveMQ SSL 8883 đa máy, các script khởi chạy (`CHAY_DASHBOARD.bat`, `MO_MOHINH_WOKWI.bat`, `CHAY_GIA_LAP_ESP32.bat`); hợp nhất kiểm thử E2E, báo cáo Word, bộ slide 14 trang & thuyết trình Slide 01-07 |
+| 2 | **Tăng Gia Huy** | **2001230313** | **Phụ trách chính Tầng 1 • Mạch Wokwi, ESP32 & Demo** | Thiết kế mạch Wokwi trong VS Code (`diagram.json`), lập trình và mô-đun hóa Firmware `main.cpp` (lọc trung bình trượt $N=10$, DHT22 chống lỗi `NaN`, nháy LED đỏ, nhận lệnh Downlink, căn chỉnh Serial Monitor), bản vẽ bố trí phòng bếp 3D, kiểm thử Tầng 1 & trực tiếp chạy Demo |
+| 3 | **Châu Phát Lộc** | **2001230469** | **Hỗ trợ kiểm thử Tầng 2-3, minh chứng & Thuyết trình** | Tham gia kiểm thử thực tế luồng Tầng 2-3 (lọc dữ liệu rác, cảnh báo mất kết nối > 20s), chụp 3 ảnh minh chứng giao diện (Online, Offline, luồng Node-RED), cập nhật nhật ký CSV, hoàn thiện báo cáo nghiệm thu cá nhân Tầng 2-3 & thuyết trình Slide 08-14 |
 
 * **Kho lưu trữ GitHub nhóm:** [https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12](https://github.com/tidocr0/IoT_HeThongBaoKhoi_Nhom12)
+* **Video Demo chạy thực tế (3 phút 18 giây, HD 720p, công khai):** [Xem Video Demo trên Google Drive](https://drive.google.com/file/d/1lBZcJzWvf7oWbjNO-RY71LBiMNqifeGQ/view?usp=sharing)
 * **Mô phỏng Wokwi (Hỗ trợ chạy trực tiếp trong VS Code & Web):** [https://wokwi.com/projects/480660154780749825](https://wokwi.com/projects/480660154780749825)
 
 ---
@@ -39,8 +40,8 @@
 ```
 
 * **Tầng 1 – Sensing / Physical (Tăng Gia Huy):** Vi điều khiển ESP32 DevKitC V4 thu thập nồng độ khói từ cảm biến **MQ-2 (`GPIO34`)** qua bộ lọc trung bình trượt **10 mẫu (`SMOKE_SAMPLES = 10`)**, đọc nhiệt độ và độ ẩm từ **DHT22 (`GPIO15`)** kèm cơ chế chống lỗi `NaN`. Tầng 1 trực tiếp điều khiển cơ cấu chấp hành gồm **Module Relay kích quạt hút (`GPIO18`)**, **Còi Buzzer PWM 1000Hz (`GPIO19`)** và **3 đèn LED chỉ thị (`GPIO25, 26, 27`)**.
-* **Tầng 2 – Network / Connectivity (Châu Phát Lộc):** Truyền thông không dây qua Wi-Fi kết nối tới **HiveMQ Cloud MQTT Broker** qua cổng bảo mật **SSL/TLS `8883`**, xác thực bằng tài khoản `iot_t4_1315`, tự động sinh `Client ID` ngẫu nhiên tránh xung đột khi mở nhiều máy và tự động kết nối lại (`reconnect()`) mỗi 5 giây khi rớt mạng.
-* **Tầng 3 – Middleware / Automation Engine (Châu Phát Lộc):** Luồng Node-RED thực thi bộ lọc gói tin rác (`typeof msg.payload.smoke_ppm !== "number"`), giải thuật **Edge-Trigger 3 ngưỡng** (chỉ phát lệnh tự động khi chuyển trạng thái để không ghi đè thao tác bật/tắt quạt thủ công của người vận hành), bộ đếm **Watchdog Timeout > 20 giây** phát hiện đứt kết nối thiết bị và lưu vết toàn bộ 7 mã sự kiện vào tệp **[logs/event_history.csv](logs/event_history.csv)**.
+* **Tầng 2 – Network / Connectivity (Lục Xuân Thịnh chính, Châu Phát Lộc phối hợp kiểm thử):** Truyền thông không dây qua Wi-Fi kết nối tới **HiveMQ Cloud MQTT Broker** qua cổng bảo mật **SSL/TLS `8883`**, xác thực bằng tài khoản `iot_t4_1315`, tự động sinh `Client ID` ngẫu nhiên tránh xung đột khi mở nhiều máy và tự động kết nối lại (`reconnect()`) mỗi 5 giây khi rớt mạng.
+* **Tầng 3 – Middleware / Automation Engine (Lục Xuân Thịnh chính, Châu Phát Lộc phối hợp kiểm thử):** Luồng Node-RED thực thi bộ lọc gói tin rác (`typeof msg.payload.smoke_ppm !== "number"`), giải thuật **Edge-Trigger 3 ngưỡng** (chỉ phát lệnh tự động khi chuyển trạng thái để không ghi đè thao tác bật/tắt quạt thủ công của người vận hành), bộ đếm **Watchdog Timeout > 20 giây** phát hiện đứt kết nối thiết bị và lưu vết toàn bộ 7 mã sự kiện vào tệp **[logs/event_history.csv](logs/event_history.csv)**.
 * **Tầng 4 – Application / Platform (Lục Xuân Thịnh):** Giao diện giám sát và điều khiển từ xa trên **Node-RED Dashboard** thiết kế theo tiêu chuẩn công nghiệp **ISA-101 High-Performance HMI** (nền sáng trung tính, đồng hồ Gauge 3 dải màu, biểu đồ đường thời gian thực, huy hiệu trạng thái Online/Offline, bảng nhật ký CSV, phân quyền **Operator / Viewer RBAC**) kết hợp cảnh báo tức thời qua **Bot Telegram `@BaoKhoiCanhBao_bot`**.
 
 ---
@@ -198,6 +199,16 @@ Luồng thực thi trong loop():
                               └─▶ Chu kỳ 5000ms ──▶ Đóng gói JSON Telemetry ──▶ Publish lên nhom12/baokhoi/telemetry
 ```
 
+### 3.1. Giải thích chi tiết logic bộ lọc trung bình trượt 10 mẫu (`docVaLocKhoi()`)
+Trong `firmware_esp32/src/main.cpp`, nhóm dùng bộ lọc trung bình trượt kích thước $N = 10$ (`smokeSamples[10]`, khởi tạo bằng `0` trong `setup()`) cập nhật mỗi `1 giây` bằng cơ chế cộng dồn `smokeTotal` (độ phức tạp $O(1)$, không phải duyệt cộng lại cả mảng mỗi chu kỳ):
+1. Đọc giá trị thô 12-bit: `rawADC = analogRead(34)` (`0..4095`).
+2. Trừ mẫu cũ nhất rồi ghi đè mẫu mới: `smokeTotal = smokeTotal - smokeSamples[sampleIndex]; smokeSamples[sampleIndex] = rawADC; smokeTotal += rawADC;`.
+3. Xoay chỉ số vòng: `sampleIndex = (sampleIndex + 1) % 10`.
+4. Tính trung bình và quy đổi tuyến tính sang thang `0..1000 PPM`: `avgADC = smokeTotal / 10; ppm = map(avgADC, 0, 4095, 0, 1000);` (giới hạn trên `1000`).
+
+* **Chống nhiễu 1 giây:** Nếu môi trường sạch (`0 PPM`) bị nhiễu nhảy vọt lên `4095` (`1000 PPM`) đúng 1 giây rồi về `0`, trung bình chỉ đạt `4095 / 10 ≈ 409` (`~100 PPM < 300 PPM`) nên hệ thống không báo giả.
+* **Phản hồi khi khói thật duy trì liên tục:** Nếu khói tăng lên `1000 PPM` giữ liên tục từ giây thứ 1, trung bình tăng thêm khoảng `100 PPM/giây`: đến giây thứ **3–4** đạt/vượt ngưỡng `300 PPM` (theo phép chia nguyên của `map()`, giây thứ 3 là `299 PPM` và giây thứ 4 đạt `400 PPM` để tự bật quạt tản khói sớm), và đến giây thứ **7** đạt `699 PPM > 600 PPM` (bật còi và bắn cảnh báo khẩn). Giai đoạn 10 giây đầu khi mới cấp nguồn là thời gian nạp đầy cửa sổ 10 mẫu; nếu triển khai thực tế cần phản hồi nhanh hơn có thể giảm $N$ xuống `3–5` hoặc rút chu kỳ đọc xuống `200–500 ms`.
+
 ---
 
 ## 📡 4. QUY CHUẨN MẠNG & MQTT TOPICS (TẦNG 2 & 3)
@@ -223,7 +234,7 @@ Luồng thực thi trong loop():
 | :---: | :---: | :--- | :---: | :---: | :---: | :--- |
 | **Rule 1** | **SAFE** | Khói $< 300\text{ PPM}$ và Nhiệt $\le 55^\circ\text{C}$ | 🟢 **Xanh** | TẮT *(hoặc giữ Manual)* | TẮT (`0`) | Edge-Trigger trả về `AUTO` (không đè nếu đang `Manual`), ghi `SYSTEM_ONLINE_SAFE` / `RECOVERY_SAFE` vào CSV |
 | **Rule 2** | **WARNING** | $300 \le \text{Khói} \le 600\text{ PPM}$ và Nhiệt $\le 55^\circ\text{C}$ | 🟡 **Vàng** | **TỰ BẬT (`1`)** | TẮT (`0`) | Tự bật quạt hút thông gió sớm, không bật còi tránh gây hoảng loạn, ghi `WARNING_HIGH_SMOKE` vào CSV |
-| **Rule 3A/3B** | **DANGER** | **Khói $> 600\text{ PPM}$** hoặc **Nhiệt $> 55^\circ\text{C}$** | 🔴 **Đỏ nháy** | **BẬT TỐI ĐA (`1`)** | **HÚ 1000Hz (`1`)** | Cưỡng bức `FAN_ON + buzzer:1`, **bắn tin nhắn Telegram khẩn cấp (< 1s)** chống spam Edge-Trigger, ghi `FIRE_ALARM_URGENT` |
+| **Rule 3A/3B** | **DANGER** | **Khói $> 600\text{ PPM}$** hoặc **Nhiệt $> 55^\circ\text{C}$** | 🔴 **Đỏ nháy** | **BẬT TỐI ĐA (`1`)** | **HÚ 1000Hz (`1`)** | Cưỡng bức `FAN_ON + buzzer:1`, **bắn tin nhắn Telegram khẩn cấp (< 1s)** chống gửi lặp 60 giây (`lastAlertTime`), ghi `FIRE_ALARM_URGENT` |
 | **Lỗi #1** | **OFFLINE** | Quá **20 giây** không nhận được gói Telemetry | — | — | — | Bộ đếm Watchdog bật thẻ đỏ **`🔴 MẤT KẾT NỐI (OFFLINE TIMEOUT > 20s)`**, gửi cảnh báo Telegram & ghi `OFFLINE_TIMEOUT` |
 | **Lỗi #2** | **ANTI-JUNK** | Cảm biến DHT22 trả `NaN` hoặc JSON sai kiểu số | Giữ trạng thái | Giữ trạng thái | Giữ trạng thái | ESP32 giữ giá trị hợp lệ liền trước; Node-RED lọc `typeof smoke_ppm !== "number"` hủy gói rác, chống sập luồng |
 | **An toàn #3** | **RBAC GATE** | Người dùng ở quyền `Viewer` bấm nút điều khiển | Giữ trạng thái | Giữ trạng thái | Giữ trạng thái | Chặn lệnh tại Middleware, hiện thông báo **`🔒 TỪ CHỐI LỆNH (CHỈ XEM)`** và ghi `AUTH_DENIED_VIEWER` vào CSV |
@@ -235,12 +246,11 @@ Luồng thực thi trong loop():
 ### Bước 1: Mở và chạy mô phỏng mạch ESP32 trực tiếp trong VS Code (PlatformIO + Wokwi Extension)
 Khi báo cáo và demo trên lớp, nhóm khởi chạy mô phỏng trực tiếp ngay trong **Visual Studio Code** (không phụ thuộc trình duyệt web):
 1. Cài đặt 2 tiện ích (Extensions) trong VS Code: **PlatformIO IDE** và **Wokwi Simulator**.
-2. Biên dịch firmware (nếu có chỉnh sửa code `src/main.cpp`):
+2. Biên dịch firmware để tạo tệp nhị phân `.pio/build/esp32dev/firmware.bin` và `firmware.elf` (thư mục `.pio/` không đưa lên Git theo `.gitignore`):
    ```bash
    cd firmware_esp32
    pio run
    ```
-   *(File nhị phân `.pio/build/esp32dev/firmware.bin` và `firmware.elf` đã được biên dịch sẵn trong kho lưu trữ).*
 3. Nhấp đúp file **[MO_MOHINH_WOKWI.bat](MO_MOHINH_WOKWI.bat)** (hoặc mở file **[firmware_esp32/diagram.json](firmware_esp32/diagram.json)** trong VS Code, nhấn `F1` chọn **Wokwi: Start Simulator**).
 4. Nhờ cấu hình `"serialMonitor": {"display": "always"}` trong `diagram.json` và `WiFi.begin(ssid, password, 6)` trong `main.cpp`, cửa sổ **Wokwi Terminal** tự động bung ra ở nửa dưới màn hình VS Code và kết nối thẳng vào HiveMQ Cloud SSL cổng `8883`.
 
@@ -274,7 +284,7 @@ IoT_HeThongBaoKhoi_Nhom12/
 │   ├── wokwi.toml                             # Liên kết Wokwi Extension tới firmware.bin và firmware.elf
 │   ├── diagram.json                           # Sơ đồ đấu nối phần cứng Wokwi (tự mở Serial Monitor)
 │   └── src/main.cpp                           # Mã nguồn Firmware C++ ESP32 (7 khối hàm chuẩn hóa)
-├── middleware_nodered/                        # TẦNG 3 - Bản đóng gói độc lập luồng Middleware (Châu Phát Lộc)
+├── middleware_nodered/                        # TẦNG 3 - Bản đóng gói độc lập luồng Middleware (Lục Xuân Thịnh & Châu Phát Lộc)
 │   ├── README.md
 │   └── flows_template.json
 ├── application_dashboard/                     # TẦNG 3 + 4 - Luồng hợp nhất Node-RED & Dashboard (Lục Xuân Thịnh & Châu Phát Lộc)
